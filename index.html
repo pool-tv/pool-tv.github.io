@@ -638,11 +638,15 @@
           <div class="video-frame">
             <video controls playsinline preload="none" poster="rockstar-hero.webp" src="https://github.com/pool-tv/pool-tv.github.io/releases/download/rockstar-trailer/rockstar-teaser.mp4" aria-label="Rockstar trailer"></video>
           </div>
-          <p class="dl-total" id="rsTotal" hidden style="text-align:center">🔥 <strong id="rsTotalNum">0</strong> downloads and counting</p>
-          <div class="pc-downloads" style="justify-content:center;margin-top:1.4rem">
-            <a class="btn btn-red" href="https://github.com/pool-tv/pool-tv-rockstar/releases/download/v1.0/PoolTV-RockStar-Greatest.apk">⬇ Download Rock Star 1.0 for Android</a>
+          <h3 class="dl-heading" style="text-align:center">Download — pick your platform</h3>
+          <p class="dl-total" id="rsTotal" hidden style="text-align:center">🔥 <strong id="rsTotalNum">0</strong> downloads and counting — one total for the game, all platforms</p>
+          <div class="pc-downloads" style="justify-content:center">
+            <a class="btn btn-red" href="https://github.com/pool-tv/pool-tv-rockstar/releases/download/v1.0/PoolTV-RockStar-Greatest.apk">Download for Android</a>
+            <a class="btn btn-ghost" href="https://github.com/pool-tv/pool-tv-rockstar/releases/download/pc-v1.0/PoolTV-RockStar-Windows.zip">Download for Windows (PC)</a>
+            <a class="btn btn-ghost" href="https://github.com/pool-tv/pool-tv-rockstar/releases/download/pc-v1.0/PoolTV-RockStar-Linux.zip">Download for Linux (PC)</a>
           </div>
-          <p class="credit" style="text-align:center">Free for Android · Made by Pool Tv 🕳📺 Game Engine</p>
+          <p class="pc-note" style="text-align:center">PC edition — extract the folder and play. WASD, arrows or gamepad.</p>
+          <p class="credit" style="text-align:center">Free for Android and PC · Made by Pool Tv 🕳📺 Game Engine</p>
         </div>
       </div>
     </section>
@@ -952,9 +956,9 @@
     </script>
 
     <script>
-      // ONE live counter for Rock Star: every download of the 1.0 game file,
-      // summed from the GitHub releases API. If anything fails, the counter
-      // stays hidden — never fake.
+      // ONE live counter for the game: every download of Rock Star,
+      // all platforms (Android + Windows + Linux), summed from the GitHub
+      // releases API. If anything fails, the counter stays hidden — never fake.
       (function () {
         fetch("https://api.github.com/repos/pool-tv/pool-tv-rockstar/releases?per_page=100", {
           headers: { "Accept": "application/vnd.github+json" }
@@ -964,7 +968,7 @@
             var total = 0, found = false;
             releases.forEach(function (rel) {
               (rel.assets || []).forEach(function (a) {
-                if (a.name === "PoolTV-RockStar-Greatest.apk") { total += a.download_count || 0; found = true; }
+                total += a.download_count || 0; found = true;
               });
             });
             if (!found) return;
