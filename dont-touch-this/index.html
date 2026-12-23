@@ -1,130 +1,52 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Rock Star — Pool TV</title>
+<title>🕳📺</title>
 <style>
   html,body{margin:0;background:#000;height:100%;overflow:hidden}
-  body{display:flex;align-items:center;justify-content:center}
-  canvas{display:block;background:#000;touch-action:none;
-    width:min(100vw,177.78vh);height:min(100vh,56.25vw)}
-  #rotate{position:fixed;inset:0;background:#000;color:#fff;display:none;
-    flex-direction:column;align-items:center;justify-content:center;gap:12px;
-    font-family:system-ui,sans-serif;text-align:center;z-index:20;padding:24px}
-  #rotate .turn{font-size:52px;line-height:1}
-  #rotate p{margin:0;line-height:1.45}
-  #rotate .sub{color:#bbb}
-  @media (orientation:portrait) and (max-width:700px){
-    body.playing #rotate{display:flex}}
-  #overlay{position:fixed;inset:0;background:#000;color:#fff;display:flex;
-    flex-direction:column;align-items:center;justify-content:center;gap:14px;
-    font-family:system-ui,sans-serif;text-align:center;z-index:10;padding:20px}
-  #overlay h1{margin:0;font-size:34px;letter-spacing:2px}
-  #overlay p{margin:0;color:#bbb;max-width:420px;line-height:1.45}
-  #playbtn{font-size:22px;padding:14px 42px;border:2px solid #e33;background:#200;
-    color:#fff;border-radius:10px;cursor:pointer}
-  #playbtn:disabled{opacity:.45;cursor:wait}
-  #stat{color:#9f9;font:13px monospace;min-height:18px}
-  #fsbtn{position:fixed;right:10px;bottom:10px;z-index:5;background:#222;color:#ddd;
-    border:1px solid #555;border-radius:8px;padding:8px 12px;font:13px system-ui}
+  #rain{position:fixed;inset:0;display:block}
+  #msg{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;text-align:center;padding:24px;z-index:2;
+    font-family:system-ui,sans-serif}
+  #msg h1{margin:0;color:#fff;font-size:clamp(30px,7vw,64px);font-weight:800;
+    letter-spacing:1px;text-shadow:0 0 18px #f00,0 0 46px #a00,0 2px 0 #000}
+  #msg p{margin:18px 0 0;color:#f66;font-size:clamp(14px,2.6vw,20px);
+    text-shadow:0 0 12px #900}
+  #brand{position:fixed;left:0;right:0;bottom:14px;text-align:center;z-index:2;
+    color:#c33;font:13px monospace;letter-spacing:3px;text-shadow:0 0 10px #600}
 </style></head>
 <body>
-<div id="overlay">
-  <h1>ROCK STAR</h1>
-  <div id="stat">loading…</div>
-  <button id="playbtn" disabled>TAP TO PLAY</button>
-  <p>First load downloads the whole game (~125 MB) — give it a minute on Wi-Fi.
-     Your save lives in this browser. On iPhone: Share&nbsp;→ <b>Add to Home Screen</b>
-     keeps your save safe (Safari clears website storage after about a week away)
-     and gives you true fullscreen.</p>
+<canvas id="rain"></canvas>
+<div id="msg">
+  <h1>Are you here just for a button?</h1>
+  <p>😎</p>
 </div>
-<div id="rotate">
-  <div class="turn">&#8635;</div>
-  <p><b>TURN YOUR PHONE SIDEWAYS</b></p>
-  <p class="sub">Rock Star plays in landscape — the whole game fits once you turn.</p>
-</div>
-<canvas id="canvas" width="960" height="540"></canvas>
-<button id="fsbtn">⛶ Fullscreen</button>
+<div id="brand">🕳 POOL TV 📺</div>
 <script>
-var statEl = document.getElementById('stat');
-var playBtn = document.getElementById('playbtn');
-var started = false, runtimeReady = false, idbReady = false;
-
-function maybeEnable(){ if (runtimeReady && idbReady && !started) playBtn.disabled = false; }
-function syncSave(){ try { FS.syncfs(false, function(e){}); } catch(e){} }
-window.addEventListener('pagehide', syncSave);
-document.addEventListener('visibilitychange', function(){ if (document.hidden) syncSave(); });
-setInterval(syncSave, 15000);
-
-var Module = {
-  canvas: document.getElementById('canvas'),
-  noInitialRun: true,
-  print: function(t){ console.log('[out]', t); },
-  printErr: function(t){ console.log('[err]', t); },
-  setStatus: function(t){
-    if (!t) return;
-    var dl = Module.dataFileDownloads || {};
-    var loaded = 0, total = 0;
-    for (var k in dl){ loaded += dl[k].loaded; total += dl[k].total; }
-    statEl.textContent = total > 0
-      ? 'Downloading game… ' + Math.floor(loaded/1048576) + ' / ' + Math.floor(total/1048576) + ' MB'
-      : t;
-  },
-  preRun: [function(){
-    // Leg 3: IDBFS persistence for SDL's pref path (/libsdl/PoolTV/RockStar).
-    Module.addRunDependency('ptv-idbfs');
-    try { FS.mkdir('/libsdl'); } catch(e){}
-    FS.mount(IDBFS, {}, '/libsdl');
-    FS.syncfs(true, function(err){
-      idbReady = true;
-      Module.removeRunDependency('ptv-idbfs');
-      maybeEnable();
-    });
-  }],
-  onRuntimeInitialized: function(){
-    runtimeReady = true;
-    statEl.textContent = 'Ready.';
-    maybeEnable();
-    // Leg 4 hook: the PLAY-counter ping fires once the game actually
-    // starts (see startGame), not on page view.
-  }
-};
-function tryLandscape(){
-  try {
-    var el = document.documentElement;
-    var p = el.requestFullscreen ? el.requestFullscreen() : null;
-    var lock = function(){ try {
-      if (screen.orientation && screen.orientation.lock)
-        screen.orientation.lock('landscape').catch(function(){});
-    } catch(e){} };
-    if (p && p.then) p.then(lock).catch(function(){});
-    else lock();
-  } catch(e){}
+var cv = document.getElementById('rain'), cx = cv.getContext('2d');
+var W, H, cols, drops;
+var GLYPHS = 'アィウェオカキクケコサシスセソタチツテトナニヌネノ0123456789POOLTV$#@*+=<>'.split('');
+function size(){
+  W = cv.width = window.innerWidth;
+  H = cv.height = window.innerHeight;
+  cols = Math.floor(W / 16);
+  drops = [];
+  for (var i = 0; i < cols; i++) drops[i] = Math.floor(Math.random() * (H / 16));
 }
-function startGame(){
-  if (started || playBtn.disabled) return;
-  started = true;
-  document.body.classList.add('playing');
-  document.getElementById('overlay').style.display = 'none';
-  if (window.innerHeight > window.innerWidth && window.innerWidth < 700) tryLandscape();
-  try {
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (AC && !window.__ptvAC) { window.__ptvAC = new AC(); }
-    if (window.__ptvAC && window.__ptvAC.state === 'suspended') window.__ptvAC.resume();
-  } catch(e){}
-  Module.callMain([]);
-  if (window.PTV_PLAY_PING_URL) {
-    try { fetch(window.PTV_PLAY_PING_URL, {mode:'no-cors', cache:'no-store'}); } catch(e){}
+window.addEventListener('resize', size);
+size();
+setInterval(function(){
+  cx.fillStyle = 'rgba(0,0,0,0.08)';
+  cx.fillRect(0, 0, W, H);
+  cx.font = '15px monospace';
+  for (var i = 0; i < cols; i++){
+    var ch = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+    var x = i * 16, y = drops[i] * 16;
+    cx.fillStyle = Math.random() < 0.06 ? '#ffd7d7' : (Math.random() < 0.5 ? '#ff2222' : '#b30000');
+    cx.fillText(ch, x, y);
+    if (y > H && Math.random() > 0.976) drops[i] = 0;
+    drops[i]++;
   }
-}
-playBtn.addEventListener('click', startGame);
-document.getElementById('fsbtn').addEventListener('click', tryLandscape);
-window.addEventListener('error', function(e){ console.log('[window-error]', e.message); });
+}, 50);
 </script>
-<script>window.PTV_PLAY_PING_URL = "https://github.com/pool-tv/pool-tv-rockstar/releases/download/play-counter/play-ping.txt";</script>
-<script src="ptv-rockstar2-b.js"></script>
-<script src="ptv-rockstar2-c.js"></script>
-<script src="ptv-rockstar2-music.js"></script>
-<script src="ptv-rockstar2.js"></script>
 </body></html>
