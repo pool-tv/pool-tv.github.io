@@ -6,7 +6,17 @@
 <title>Rock Star — Pool TV</title>
 <style>
   html,body{margin:0;background:#000;height:100%;overflow:hidden}
-  canvas{display:block;margin:0 auto;background:#000}
+  body{display:flex;align-items:center;justify-content:center}
+  canvas{display:block;background:#000;touch-action:none;
+    width:min(100vw,177.78vh);height:min(100vh,56.25vw)}
+  #rotate{position:fixed;inset:0;background:#000;color:#fff;display:none;
+    flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    font-family:system-ui,sans-serif;text-align:center;z-index:20;padding:24px}
+  #rotate .turn{font-size:52px;line-height:1}
+  #rotate p{margin:0;line-height:1.45}
+  #rotate .sub{color:#bbb}
+  @media (orientation:portrait) and (max-width:700px){
+    body.playing #rotate{display:flex}}
   #overlay{position:fixed;inset:0;background:#000;color:#fff;display:flex;
     flex-direction:column;align-items:center;justify-content:center;gap:14px;
     font-family:system-ui,sans-serif;text-align:center;z-index:10;padding:20px}
@@ -28,6 +38,11 @@
      Your save lives in this browser. On iPhone: Share&nbsp;→ <b>Add to Home Screen</b>
      keeps your save safe (Safari clears website storage after about a week away)
      and gives you true fullscreen.</p>
+</div>
+<div id="rotate">
+  <div class="turn">&#8635;</div>
+  <p><b>TURN YOUR PHONE SIDEWAYS</b></p>
+  <p class="sub">Rock Star plays in landscape — the whole game fits once you turn.</p>
 </div>
 <canvas id="canvas" width="960" height="540"></canvas>
 <button id="fsbtn">⛶ Fullscreen</button>
@@ -75,10 +90,24 @@ var Module = {
     // starts (see startGame), not on page view.
   }
 };
+function tryLandscape(){
+  try {
+    var el = document.documentElement;
+    var p = el.requestFullscreen ? el.requestFullscreen() : null;
+    var lock = function(){ try {
+      if (screen.orientation && screen.orientation.lock)
+        screen.orientation.lock('landscape').catch(function(){});
+    } catch(e){} };
+    if (p && p.then) p.then(lock).catch(function(){});
+    else lock();
+  } catch(e){}
+}
 function startGame(){
   if (started || playBtn.disabled) return;
   started = true;
+  document.body.classList.add('playing');
   document.getElementById('overlay').style.display = 'none';
+  if (window.innerHeight > window.innerWidth && window.innerWidth < 700) tryLandscape();
   try {
     var AC = window.AudioContext || window.webkitAudioContext;
     if (AC && !window.__ptvAC) { window.__ptvAC = new AC(); }
@@ -90,10 +119,7 @@ function startGame(){
   }
 }
 playBtn.addEventListener('click', startGame);
-document.getElementById('fsbtn').addEventListener('click', function(){
-  var el = document.documentElement;
-  if (el.requestFullscreen) el.requestFullscreen();
-});
+document.getElementById('fsbtn').addEventListener('click', tryLandscape);
 window.addEventListener('error', function(e){ console.log('[window-error]', e.message); });
 </script>
 <script>window.PTV_PLAY_PING_URL = "https://github.com/pool-tv/pool-tv-rockstar/releases/download/play-counter/play-ping.txt";</script>
