@@ -670,6 +670,35 @@
           <a class="btn btn-red" href="comics/">Read Issue #1 — free</a>
         </div>
         <p class="credit" style="text-align:center">Tap to flip the pages. Pinch to zoom right in. Printed with love and video games.</p>
+        <figure style="margin:2rem auto 0;max-width:320px">
+          <div style="position:relative;line-height:0">
+            <img src="comics/img/bones-sign.jpg" alt="Bones the skeleton holding up a sign with the live reader count" style="width:100%;height:auto;display:block;border-radius:12px" />
+            <div style="position:absolute;left:12.3%;top:0.5%;width:74.9%;height:37.4%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#14100c;font-family:'Arial Black',Arial,sans-serif;transform:rotate(-.6deg);line-height:1">
+              <div style="font-size:15px;letter-spacing:.35em;margin-left:.35em;opacity:.7;font-weight:900">READERS</div>
+              <div id="bonesNum" style="font-size:64px;font-weight:900">—</div>
+            </div>
+          </div>
+          <figcaption>Bones counts every reader — he's also holding the sign on the comic's last page.</figcaption>
+        </figure>
+        <script>
+          (function () {
+            fetch("https://api.github.com/repos/pool-tv/pool-tv-rockstar/releases?per_page=100", {
+              headers: { "Accept": "application/vnd.github+json" }
+            })
+              .then(function (r) { if (!r.ok) throw new Error("bad response"); return r.json(); })
+              .then(function (releases) {
+                var total = 0;
+                releases.forEach(function (rel) {
+                  if (rel.tag_name === "comics-counter") {
+                    (rel.assets || []).forEach(function (a) { total += a.download_count || 0; });
+                  }
+                });
+                var num = document.getElementById("bonesNum");
+                if (num) num.textContent = total.toLocaleString("en-US");
+              })
+              .catch(function () { /* leave the dash */ });
+          })();
+        </script>
       </div>
     </section>
 
