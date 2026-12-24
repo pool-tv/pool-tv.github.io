@@ -31,6 +31,10 @@
   button:disabled { opacity:.35; }
   #label { min-width:118px; text-align:center; font-size:14px; color:#e9d5ff; }
   .hint { text-align:center; font-size:11.5px; color:#a78bca; margin-top:6px; }
+  #signCount { position:absolute; z-index:4; display:none; flex-direction:column; align-items:center; justify-content:center;
+               color:#14100c; pointer-events:none; transform:rotate(-.6deg); font-family:'Arial Black', Arial, sans-serif; }
+  #signCount .sc-label { letter-spacing:.35em; font-weight:900; opacity:.7; margin-left:.35em; }
+  #signCount .sc-num { font-weight:900; line-height:1.02; }
 </style>
 </head>
 <body>
@@ -42,6 +46,7 @@
   <img id="page" src="img/cover.jpg" alt="Pool TV Comics #1 page">
   <div class="zone" id="zPrev"><span>◀</span></div>
   <div class="zone" id="zNext"><span>▶</span></div>
+  <div id="signCount"><div class="sc-label">READERS</div><div class="sc-num" id="scNum">—</div></div>
 </div>
 <footer>
   <div class="bar">
@@ -73,7 +78,8 @@
     { src:'img/p-drunk.jpg',  name:'WHY IS THE CHIMICHANGAS ALWAYS GONE' },
     { src:'img/page3.jpg',    name:'BLOOPERS' },
     { src:'img/p-kiss.jpg',   name:'HER — THE ROSE 🌹 (FINAL PAGE)' },
-    { src:'img/back.jpg',     name:'BACK COVER — THE PURPLE PORTAL' }
+    { src:'img/back.jpg',     name:'BACK COVER — THE PURPLE PORTAL' },
+    { src:'img/bones-sign.jpg', name:'BONES IS COUNTING YOU', counter:true }
   ];
   pages.forEach(function(p){ var i=new Image(); i.src=p.src; });
   var idx=0, scale=1, tx=0, ty=0;
@@ -90,7 +96,7 @@
     img.src=pages[idx].src;
     label.textContent=(idx+1)+' / '+pages.length+' — '+pages[idx].name;
     bPrev.disabled=(idx===0); bNext.disabled=(idx===pages.length-1);
-    scale=1; tx=0; ty=0; apply();
+    scale=1; tx=0; ty=0; apply(); placeSign();
     if(flip){ img.classList.remove('flip'); void img.offsetWidth; img.classList.add('flip'); }
   }
   function go(d){ var n=idx+d; if(n<0||n>=pages.length) return; idx=n; render(true); }
@@ -135,6 +141,27 @@
   stage.addEventListener('pointermove',function(e){ if(drag){ tx=dtx+(e.clientX-dsx); ty=dty+(e.clientY-dsy); clampPan(); apply(); } });
   stage.addEventListener('pointerup',function(){ drag=false; });
   stage.addEventListener('dblclick',function(){ zoom(scale>1?0.4:2.2); });
+  // Bones' reader counter: every visit pings the comics-counter release asset
+  // (that download IS the count), then the total is read back and printed on his sign.
+  var signEl=document.getElementById('signCount'), scNum=document.getElementById('scNum'), readCount=null;
+  function drawSign(){ if(readCount!==null) scNum.textContent=readCount.toLocaleString('en-US'); }
+  function placeSign(){
+    if(!pages[idx].counter){ signEl.style.display='none'; return; }
+    var sr=stage.getBoundingClientRect(), r=img.getBoundingClientRect();
+    var w=r.width*0.749, h=r.height*0.374;
+    signEl.style.display='flex';
+    signEl.style.left=(r.left-sr.left+r.width*0.123)+'px';
+    signEl.style.top=(r.top-sr.top+r.height*0.005)+'px';
+    signEl.style.width=w+'px'; signEl.style.height=h+'px';
+    signEl.querySelector('.sc-label').style.fontSize=Math.max(10,w*0.105)+'px';
+    scNum.style.fontSize=(w*0.36)+'px';
+  }
+  setInterval(placeSign, 50);
+  fetch('https://github.com/pool-tv/pool-tv-rockstar/releases/download/comics-counter/comics-ping.txt',{mode:'no-cors',cache:'no-store'}).catch(function(){});
+  fetch('https://api.github.com/repos/pool-tv/pool-tv-rockstar/releases?per_page=100',{headers:{'Accept':'application/vnd.github+json'}})
+    .then(function(r){ return r.json(); })
+    .then(function(rels){ var t=0; (rels||[]).forEach(function(rel){ if(rel.tag_name==='comics-counter'){ (rel.assets||[]).forEach(function(a){ t+=a.download_count||0; }); } }); readCount=t; drawSign(); })
+    .catch(function(){});
   render(false);
 </script>
 </body>

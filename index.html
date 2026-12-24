@@ -994,6 +994,9 @@
                 (rel.assets || []).forEach(function (a) { playTotal += a.download_count || 0; });
                 return;
               }
+              if (rel.tag_name === "comics-counter") {
+                return;
+              }
               (rel.assets || []).forEach(function (a) {
                 total += a.download_count || 0; found = true;
               });
