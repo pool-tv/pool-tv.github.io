@@ -2,167 +2,49 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-<title>POOL TV COMICS #1 — Sean Stanley: A Serious F***ing Deadpool Problem</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POOL TV COMICS — Pick Your Issue</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  html,body { height:100%; background:#07030f; overflow:hidden; }
-  body { font-family: 'Trebuchet MS', Verdana, sans-serif; color:#f3e9ff; display:flex; flex-direction:column; }
-  header { padding:10px 14px 6px; text-align:center; background:linear-gradient(180deg,#1b0733,#07030f); z-index:5; }
-  header h1 { font-size:clamp(17px,4.5vw,28px); letter-spacing:1px; color:#fff; text-shadow:0 0 14px #a855f7, 2px 2px 0 #7c3aed; }
-  header h1 .hole { color:#c084fc; }
-  header p { font-size:clamp(11px,2.8vw,14px); color:#d8b4fe; margin-top:2px; }
-  #stage { flex:1; position:relative; overflow:hidden; touch-action:none; display:flex; align-items:center; justify-content:center;
-           background:radial-gradient(ellipse at 50% 40%, #2a1150 0%, #07030f 65%); }
-  #page { max-width:100%; max-height:100%; object-fit:contain; user-select:none; -webkit-user-drag:none;
-          transform-origin:center center; box-shadow:0 0 45px rgba(168,85,247,.45); will-change:transform; }
-  #page.flip { animation: flipin .38s ease; }
-  @keyframes flipin { 0% { transform:rotateY(38deg) scale(.96); opacity:.35; } 100% { transform:rotateY(0) scale(1); opacity:1; } }
-  .zone { position:absolute; top:0; bottom:0; width:22%; z-index:3; cursor:pointer; }
-  #zPrev { left:0; } #zNext { right:0; }
-  .zone span { position:absolute; top:50%; transform:translateY(-50%); font-size:34px; color:rgba(216,180,254,.0); transition:color .2s; padding:10px; }
-  #zPrev span { left:2px; } #zNext span { right:2px; }
-  .zone:hover span, .zone:active span { color:rgba(216,180,254,.85); }
-  footer { z-index:5; background:linear-gradient(0deg,#1b0733,#07030f); padding:8px 10px calc(10px + env(safe-area-inset-bottom)); }
-  .bar { display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; }
-  button { background:#2e1065; color:#f3e9ff; border:2px solid #7c3aed; border-radius:10px; font-size:16px;
-           padding:8px 14px; cursor:pointer; font-weight:bold; }
-  button:active { background:#7c3aed; }
-  button:disabled { opacity:.35; }
-  #label { min-width:118px; text-align:center; font-size:14px; color:#e9d5ff; }
-  .hint { text-align:center; font-size:11.5px; color:#a78bca; margin-top:6px; }
-  #signCount { position:absolute; z-index:4; display:none; flex-direction:column; align-items:center; justify-content:center;
-               color:#14100c; pointer-events:none; transform:rotate(-.6deg); font-family:'Arial Black', Arial, sans-serif; }
-  #signCount .sc-label { letter-spacing:.35em; font-weight:900; opacity:.7; margin-left:.35em; }
-  #signCount .sc-num { font-weight:900; line-height:1.02; }
+  body { background:#07030f; color:#f3e9ff; font-family:'Trebuchet MS', Verdana, sans-serif; min-height:100vh;
+         background-image:radial-gradient(ellipse at 50% 30%, #2a1150 0%, #07030f 65%); }
+  header { text-align:center; padding:28px 14px 4px; }
+  header h1 { font-size:clamp(24px,6vw,44px); letter-spacing:1px; color:#fff; text-shadow:0 0 16px #a855f7, 2px 2px 0 #7c3aed; }
+  header p { color:#d8b4fe; font-size:clamp(12px,3vw,16px); margin-top:6px; }
+  .shelf { display:flex; flex-wrap:wrap; gap:26px; justify-content:center; align-items:flex-start; padding:26px 16px 10px; max-width:880px; margin:0 auto; }
+  .issue { width:min(400px, 92vw); text-align:center; }
+  .issue a.cover { display:block; border:3px solid #7c3aed; border-radius:10px; overflow:hidden;
+                   box-shadow:0 0 45px rgba(168,85,247,.45); transition:transform .15s ease, box-shadow .15s ease; }
+  .issue a.cover:hover, .issue a.cover:active { transform:scale(1.02); box-shadow:0 0 65px rgba(168,85,247,.75); }
+  .issue img { width:100%; height:auto; display:block; }
+  .issue h2 { margin-top:14px; font-size:clamp(17px,4.5vw,22px); color:#fff; letter-spacing:.5px; }
+  .issue .sub { color:#d8b4fe; font-size:clamp(12px,3vw,14.5px); margin-top:4px; min-height:2.4em; }
+  .btn { display:inline-block; margin-top:10px; background:#7c3aed; color:#fff; text-decoration:none; font-weight:bold;
+         font-size:17px; padding:11px 26px; border-radius:10px; border:2px solid #c084fc; }
+  .btn:active { background:#9333ea; }
+  footer { text-align:center; padding:22px 14px 34px; color:#a78bca; font-size:13px; }
+  footer a { color:#c084fc; }
 </style>
 </head>
 <body>
 <header>
-  <h1>POOL TV <span class="hole">🕳📺</span> COMICS #1</h1>
-  <p>SEAN STANLEY: A SERIOUS F***ING DEADPOOL PROBLEM — tap the sides to flip • pinch or double-tap to zoom</p>
+  <h1>POOL TV 🕳📺 COMICS</h1>
+  <p>Pick your issue. Every issue free. Forever.</p>
 </header>
-<div id="stage">
-  <img id="page" src="img/cover.jpg" alt="Pool TV Comics #1 page">
-  <div class="zone" id="zPrev"><span>◀</span></div>
-  <div class="zone" id="zNext"><span>▶</span></div>
-  <div id="signCount"><div class="sc-label">READERS</div><div class="sc-num" id="scNum">—</div></div>
-</div>
-<footer>
-  <div class="bar">
-    <button id="bPrev">◀ Prev</button>
-    <span id="label"></span>
-    <button id="bNext">Next ▶</button>
-    <button id="zOut">−</button>
-    <button id="zFit">Fit</button>
-    <button id="zIn">+</button>
+<div class="shelf">
+  <div class="issue">
+    <a class="cover" href="issue-1/"><img src="img/cover.jpg" alt="Pool TV Comics #1 cover — Sean in the red-and-black suit with Bones and PuppyBears"></a>
+    <h2>ISSUE #1</h2>
+    <p class="sub">SEAN STANLEY: A SERIOUS F***ING DEADPOOL PROBLEM</p>
+    <a class="btn" href="issue-1/">READ ISSUE #1</a>
   </div>
-  <div class="hint">Swipe or tap the page edges to turn pages. Pinch, scroll, or double-tap to zoom — drag to look around. Printed with love and video games.</div>
-</footer>
-<script>
-  var pages = [
-    { src:'img/cover.jpg',    name:'COVER' },
-    { src:'img/p-notryan.jpg',name:'PAGE 1 — NOT THAT DEADPOOL' },
-    { src:'img/p-3am.jpg',    name:'PAGE 2 — 3 A.M.' },
-    { src:'img/page1.jpg',    name:'THE STORY SO FAR' },
-    { src:'img/p-studio.jpg', name:'THE STUDIO' },
-    { src:'img/p-build.jpg',  name:'THE BUILD' },
-    { src:'img/p-launch.jpg', name:'THE GAME IS LIVE' },
-    { src:'img/p-knights.jpg',name:'THE KNIGHTS OF THE ROUND' },
-    { src:'img/p-deal.jpg',   name:'THE DEAL' },
-    { src:'img/p-premium.jpg',name:'PREMIUM VISIBILITY' },
-    { src:'img/p-joe.jpg',    name:'GIVE ME THAT, JOE' },
-    { src:'img/p-adstrip.jpg',name:'FREE.99 — THE FINE PRINT' },
-    { src:'img/page2.jpg',    name:'HER — THE FIGHT' },
-    { src:'img/p-romance.jpg',name:'HER — THE CURSE' },
-    { src:'img/p-drunk.jpg',  name:'WHY IS THE CHIMICHANGAS ALWAYS GONE' },
-    { src:'img/page3.jpg',    name:'BLOOPERS' },
-    { src:'img/p-kiss.jpg',   name:'HER — THE ROSE 🌹 (FINAL PAGE)' },
-    { src:'img/back.jpg',     name:'BACK COVER — THE PURPLE PORTAL' },
-    { src:'img/bones-sign.jpg', name:'BONES IS COUNTING YOU', counter:true }
-  ];
-  pages.forEach(function(p){ var i=new Image(); i.src=p.src; });
-  var idx=0, scale=1, tx=0, ty=0;
-  var img=document.getElementById('page'), stage=document.getElementById('stage'),
-      label=document.getElementById('label'),
-      bPrev=document.getElementById('bPrev'), bNext=document.getElementById('bNext');
-  function apply(){ img.style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')'; }
-  function clampPan(){
-    var r=stage.getBoundingClientRect(), w=img.clientWidth*scale, h=img.clientHeight*scale;
-    var mx=Math.max(0,(w-r.width)/2), my=Math.max(0,(h-r.height)/2);
-    tx=Math.max(-mx,Math.min(mx,tx)); ty=Math.max(-my,Math.min(my,ty));
-  }
-  function render(flip){
-    img.src=pages[idx].src;
-    label.textContent=(idx+1)+' / '+pages.length+' — '+pages[idx].name;
-    bPrev.disabled=(idx===0); bNext.disabled=(idx===pages.length-1);
-    scale=1; tx=0; ty=0; apply(); placeSign();
-    if(flip){ img.classList.remove('flip'); void img.offsetWidth; img.classList.add('flip'); }
-  }
-  function go(d){ var n=idx+d; if(n<0||n>=pages.length) return; idx=n; render(true); }
-  function zoom(f,cx,cy){
-    var ns=Math.max(1,Math.min(4.5,scale*f)); if(ns===scale) return;
-    scale=ns; if(scale===1){ tx=0; ty=0; } clampPan(); apply();
-  }
-  bPrev.onclick=function(){ go(-1); }; bNext.onclick=function(){ go(1); };
-  document.getElementById('zIn').onclick=function(){ zoom(1.35); };
-  document.getElementById('zOut').onclick=function(){ zoom(1/1.35); };
-  document.getElementById('zFit').onclick=function(){ scale=1; tx=0; ty=0; apply(); };
-  document.getElementById('zPrev').onclick=function(){ if(scale===1) go(-1); };
-  document.getElementById('zNext').onclick=function(){ if(scale===1) go(1); };
-  document.addEventListener('keydown',function(e){
-    if(e.key==='ArrowRight') go(1); if(e.key==='ArrowLeft') go(-1);
-    if(e.key==='+'||e.key==='=') zoom(1.25); if(e.key==='-') zoom(1/1.25);
-  });
-  stage.addEventListener('wheel',function(e){ e.preventDefault(); zoom(e.deltaY<0?1.15:1/1.15); },{passive:false});
-  var pdown=false, sx=0, sy=0, stx=0, sty=0, lastTap=0, pinchD=0;
-  function dist(t){ return Math.hypot(t[0].clientX-t[1].clientX, t[0].clientY-t[1].clientY); }
-  stage.addEventListener('touchstart',function(e){
-    if(e.touches.length===2){ pinchD=dist(e.touches); pdown=false; }
-    else if(e.touches.length===1){ pdown=true; sx=e.touches[0].clientX; sy=e.touches[0].clientY; stx=tx; sty=ty; }
-  },{passive:true});
-  stage.addEventListener('touchmove',function(e){
-    if(e.touches.length===2 && pinchD>0){ var d=dist(e.touches); zoom(d/pinchD); pinchD=d; e.preventDefault(); }
-    else if(pdown && scale>1){ tx=stx+(e.touches[0].clientX-sx); ty=sty+(e.touches[0].clientY-sy); clampPan(); apply(); e.preventDefault(); }
-  },{passive:false});
-  stage.addEventListener('touchend',function(e){
-    if(pinchD>0){ if(e.touches.length===0) pinchD=0; return; }
-    if(!pdown) return; pdown=false;
-    var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
-    var now=Date.now();
-    if(Math.abs(dx)<8 && Math.abs(dy)<8){
-      if(now-lastTap<320){ zoom(scale>1?0.4:2.2); lastTap=0; } else lastTap=now;
-      return;
-    }
-    if(scale===1 && Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.4) go(dx<0?1:-1);
-  });
-  var drag=false, dsx=0, dsy=0, dtx=0, dty=0;
-  stage.addEventListener('pointerdown',function(e){ if(e.pointerType==='mouse'&&scale>1){ drag=true; dsx=e.clientX; dsy=e.clientY; dtx=tx; dty=ty; } });
-  stage.addEventListener('pointermove',function(e){ if(drag){ tx=dtx+(e.clientX-dsx); ty=dty+(e.clientY-dsy); clampPan(); apply(); } });
-  stage.addEventListener('pointerup',function(){ drag=false; });
-  stage.addEventListener('dblclick',function(){ zoom(scale>1?0.4:2.2); });
-  // Bones' reader counter: every visit pings the comics-counter release asset
-  // (that download IS the count), then the total is read back and printed on his sign.
-  var signEl=document.getElementById('signCount'), scNum=document.getElementById('scNum'), readCount=null;
-  function drawSign(){ if(readCount!==null) scNum.textContent=readCount.toLocaleString('en-US'); }
-  function placeSign(){
-    if(!pages[idx].counter){ signEl.style.display='none'; return; }
-    var sr=stage.getBoundingClientRect(), r=img.getBoundingClientRect();
-    var w=r.width*0.749, h=r.height*0.374;
-    signEl.style.display='flex';
-    signEl.style.left=(r.left-sr.left+r.width*0.123)+'px';
-    signEl.style.top=(r.top-sr.top+r.height*0.005)+'px';
-    signEl.style.width=w+'px'; signEl.style.height=h+'px';
-    signEl.querySelector('.sc-label').style.fontSize=Math.max(10,w*0.105)+'px';
-    scNum.style.fontSize=(w*0.36)+'px';
-  }
-  setInterval(placeSign, 50);
-  fetch('https://github.com/pool-tv/pool-tv-rockstar/releases/download/comics-counter/comics-ping.txt',{mode:'no-cors',cache:'no-store'}).catch(function(){});
-  fetch('https://api.github.com/repos/pool-tv/pool-tv-rockstar/releases?per_page=100',{headers:{'Accept':'application/vnd.github+json'}})
-    .then(function(r){ return r.json(); })
-    .then(function(rels){ var t=0; (rels||[]).forEach(function(rel){ if(rel.tag_name==='comics-counter'){ (rel.assets||[]).forEach(function(a){ t+=a.download_count||0; }); } }); readCount=t; drawSign(); })
-    .catch(function(){});
-  render(false);
-</script>
+  <div class="issue">
+    <a class="cover" href="issue-2/"><img src="img2/i2-cover.jpg" alt="Pool TV Comics #2 cover — I AM DEAD! — WHO IS POOL? Sean running from Oprah, Dave Chappelle and the army"></a>
+    <h2>ISSUE #2</h2>
+    <p class="sub">I AM DEAD! — WHO IS POOL?</p>
+    <a class="btn" href="issue-2/">READ ISSUE #2</a>
+  </div>
+</div>
+<footer>Printed with love and video games. <a href="../">← Back to Pool TV</a></footer>
 </body>
 </html>
