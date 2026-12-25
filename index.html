@@ -466,6 +466,30 @@
       }
       .wild figcaption span { display: block; color: var(--silver-dim); font-weight: 400; font-size: .88rem; margin-top: .15rem; }
 
+      /* ---------- Tip jar ---------- */
+      .tipjar-card {
+        background: var(--panel); border: 1px solid var(--line);
+        border-top: 4px solid var(--red);
+        display: grid; gap: 1.6rem; padding: 1.6rem;
+        align-items: center; max-width: 900px;
+      }
+      @media (min-width: 760px) { .tipjar-card { grid-template-columns: 280px 1fr; } }
+      .tipjar-card img { width: 100%; height: auto; display: block; border: 1px solid var(--line); }
+      .tipjar-card .status {
+        font-family: "Anton", sans-serif; font-size: .75rem;
+        letter-spacing: .24em; color: var(--red-hot); text-transform: uppercase;
+      }
+      .tipjar-card p { margin: .4rem 0 0; max-width: 520px; }
+      .tip-btns { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.2rem; }
+      .tip-btns a {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 2.9rem; padding: .6rem 1.5rem; border-radius: 999px;
+        font-weight: 700; text-decoration: none;
+      }
+      .tip-any { border: 1px solid var(--line); color: var(--white); }
+      .tip-any:hover { border-color: var(--red); color: #fff; }
+      .tip-note { color: var(--silver-dim); font-size: .85rem; }
+
       /* ---------- Footer ---------- */
       footer {
         border-top: 1px solid var(--line);
@@ -964,6 +988,30 @@
             <img src="asset-7.webp" alt="Bill Clinton playing saxophone live with the masked Pool TV host nearby" width="1376" height="1824" />
             <figcaption>Live jazz — Clinton on the sax<span>Some finales you hear before you see them.</span></figcaption>
           </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TIP JAR ============ -->
+    <section id="tipjar">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>The Tip <span class="brush">Jar</span></h2>
+          <div class="red-rule"></div>
+        </div>
+        <div class="tipjar-card">
+          <img src="tip-jar.webp" alt="A glass tip jar full of gold coins and dollar bills" width="800" height="800" loading="lazy" />
+          <div>
+            <p class="status">♥ Support Pool TV</p>
+            <p>Everything on Pool TV is free, forever. If it made you smile, toss a coin in the jar — it keeps the lights on and the chimichangas coming.</p>
+            <div class="tip-btns">
+              <a class="btn-red" href="https://www.paypal.me/SStanley388/1" target="_blank" rel="noopener">$1</a>
+              <a class="btn-red" href="https://www.paypal.me/SStanley388/3" target="_blank" rel="noopener">$3</a>
+              <a class="btn-red" href="https://www.paypal.me/SStanley388/5" target="_blank" rel="noopener">$5</a>
+              <a class="tip-any" href="https://www.paypal.me/SStanley388" target="_blank" rel="noopener">Any amount →</a>
+            </div>
+            <p class="tip-note">Secure tip via PayPal. Every cent is appreciated. ❤</p>
+          </div>
         </div>
       </div>
     </section>
